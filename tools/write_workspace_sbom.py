@@ -19,7 +19,6 @@ This is only a demonstration. It will be replaced with other tools.
 """
 
 import argparse
-import codecs
 import json
 from tools import sbom
 import subprocess
@@ -67,7 +66,7 @@ def main():
                 if urls and len(urls) > 0:
                     sbom_package["package_url"] = attributes["urls"]["stringListValue"][0]
 
-    with codecs.open(args.out, mode='w', encoding='utf-8') as out:
+    with open(args.out, mode='w', encoding='utf-8', newline='') as out:
         sbom_writer = sbom.SBOMWriter(TOOL, out)
         sbom_writer.write_header(package="Bazel's Workspace SBOM")
         sbom_writer.write_packages(packages=sbom_packages)
