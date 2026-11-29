@@ -19,14 +19,13 @@ This is only a demonstration. It will be replaced with other tools.
 """
 
 import argparse
-import codecs
 import json
 from tools import sbom
 
 TOOL = 'https//github.com/bazelbuild/rules_license/tools:write_sbom'
 
 def _load_package_data(package_info):
-  with codecs.open(package_info, encoding='utf-8') as inp:
+  with open(package_info, encoding='utf-8', newline='') as inp:
     return json.loads(inp.read())
 
 def main():
@@ -59,7 +58,7 @@ def main():
     else:
       all[pi['bazel_package']] = pi
 
-  with codecs.open(args.out, mode='w', encoding='utf-8') as out:
+  with open(args.out, mode='w', encoding='utf-8', newline='') as out:
     sbom_writer = sbom.SBOMWriter(TOOL, out)
     sbom_writer.write_header(package=top_level_target)
     sbom_writer.write_packages(packages=all.values())

@@ -19,7 +19,6 @@ This is only a demonstration. It will be replaced with other tools.
 """
 
 import argparse
-import codecs
 import json
 
 # Conditions allowed for all applications
@@ -27,7 +26,7 @@ _ALWAYS_ALLOWED_CONDITIONS = frozenset(['notice', 'permissive', 'unencumbered'])
 
 
 def _load_license_data(licenses_info):
-  with codecs.open(licenses_info, encoding='utf-8') as licenses_file:
+  with open(licenses_info, encoding='utf-8', newline='') as licenses_file:
     return json.loads(licenses_file.read())
 
 
@@ -90,7 +89,7 @@ def _do_copyright_notices(out, licenses):
 def _do_licenses(out, licenses):
   for lic in licenses:
     path = lic['license_text']
-    with codecs.open(path, encoding='utf-8') as license_file:
+    with open(path, encoding='utf-8', newline='') as license_file:
       out.write('= %s\n' % path)
       out.write(license_file.read())
 
@@ -117,18 +116,18 @@ def main():
   licenses = target['licenses']
 
   err = 0
-  with codecs.open(args.report, mode='w', encoding='utf-8') as rpt:
+  with open(args.report, mode='w', encoding='utf-8', newline='') as rpt:
     _do_report(rpt, licenses)
     if args.check_conditions:
       # TODO(aiuto): Read conditions from a file of allowed conditions for
       # a specified application deployment environment.
       err = _check_conditions(rpt, licenses, _ALWAYS_ALLOWED_CONDITIONS)
   if args.copyright_notices:
-    with codecs.open(
-        args.copyright_notices, mode='w', encoding='utf-8') as out:
+    with open(
+        args.copyright_notices, mode='w', encoding='utf-8', newline='') as out:
       _do_copyright_notices(out, licenses)
   if args.license_texts:
-    with codecs.open(args.license_texts, mode='w', encoding='utf-8') as out:
+    with open(args.license_texts, mode='w', encoding='utf-8', newline='') as out:
       _do_licenses(out, licenses)
   return err
 
